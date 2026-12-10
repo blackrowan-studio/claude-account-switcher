@@ -35,7 +35,7 @@
     .\ClaudeSwitcher.ps1 -LinkRouter on       # send Claude's links to each account's browser (also: off, status)
 
 .NOTES
-    Version 1.4. Changes per version are in CHANGELOG.md (installed as RELEASE-NOTES.txt).
+    Version 1.4.1. Changes per version are in CHANGELOG.md (installed as RELEASE-NOTES.txt).
     Requires Windows 10/11 and Windows PowerShell 5.1 (powershell.exe).
     Settings live in %LOCALAPPDATA%\ClaudeSwitcher\config.json (tray menu > Settings > Edit settings file).
     Source, releases and issues: https://github.com/blackrowan-studio/claude-account-switcher
@@ -68,7 +68,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$AppVersion = '1.4'
+$AppVersion = '1.4.1'
 
 # ---- Locations ------------------------------------------------------------------------------
 $InstallDir   = Join-Path $env:LOCALAPPDATA 'ClaudeSwitcher'

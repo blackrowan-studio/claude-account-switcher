@@ -7,15 +7,20 @@ menu > "What's new (release notes)". A release can't be built unless its
 version has a dated entry here.
 
 
-## v1.4  (2026-12-09)
-
-First public release on GitHub.
+## v1.4.1  (2026-12-10)
 
 - NEW: Its own icon, in the Blackrowan Studio style shared with Claude Wake,
   for setup, the tray, the Start menu and the account shortcuts.
   FIXES: earlier versions copied the Claude app's icon and used Anthropic's
   logo, which made the switcher look like an official Claude product. The old
   copy is removed when you update.
+- CHANGED: Setup screens use the same dark Blackrowan Studio panel as Claude
+  Wake.
+
+
+## v1.4  (2026-12-09)
+
+First public release on GitHub.
 
 - NEW: One setup program (ClaudeSwitcher-Setup-1.4.exe) from the GitHub
   Releases page.

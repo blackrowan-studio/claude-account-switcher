@@ -1,6 +1,6 @@
 ; Claude Account Switcher - setup program
 ; Built by the GitHub Actions workflow in .github/workflows/build.yml with Inno Setup 6:
-;   ISCC.exe /DAppVersion=1.4 installer\ClaudeSwitcher.iss
+;   ISCC.exe /DAppVersion=1.4.1 installer\ClaudeSwitcher.iss
 ; Installs for the current Windows user only (no admin rights), then runs ClaudeSwitcher.ps1 -Install
 ; hidden, so nobody needs a console window or PowerShell.
 
