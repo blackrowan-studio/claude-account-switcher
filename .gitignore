@@ -1,0 +1,10 @@
+# Build output and anything that should never be uploaded
+installer/Output/
+*.exe
+*.zip
+*.log
+config.json
+profiles/
+backups/
+.env
+_to_delete/

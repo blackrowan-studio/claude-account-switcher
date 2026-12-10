@@ -1,0 +1,72 @@
+# Builds ClaudeSwitcher-Setup-<version>.exe on GitHub's Windows machines.
+#  - Every push: checks the script and builds the installer (download it from the run's Artifacts).
+#  - Publishing a release (tag v<version>, e.g. v1.4): also attaches the installer to that release.
+#    GitHub then shows its SHA-256 digest, which the switcher checks before installing an update.
+name: Build installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the script, version and changelog
+        shell: powershell
+        run: |
+          $ps1 = Join-Path $PWD 'src\ClaudeSwitcher.ps1'
+          # Windows PowerShell 5.1 reads files without a byte-order mark as ANSI, so the script must stay plain ASCII.
+          $bytes = [IO.File]::ReadAllBytes($ps1)
+          if (@($bytes | Where-Object { $_ -gt 127 }).Count) { Write-Host '::error::src/ClaudeSwitcher.ps1 contains non-ASCII characters'; exit 1 }
+          $tokens = $null; $errs = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($ps1, [ref]$tokens, [ref]$errs)
+          if ($errs) { $errs | ForEach-Object { Write-Host "::error file=src/ClaudeSwitcher.ps1,line=$($_.Extent.StartLineNumber)::$($_.Message)" }; exit 1 }
+          $text = [IO.File]::ReadAllText($ps1)
+          if ($text -notmatch "(?m)^\`$AppVersion\s*=\s*'([0-9.]+)'") { Write-Host '::error::No $AppVersion line in the script'; exit 1 }
+          $ver = $Matches[1]
+          $notes = [IO.File]::ReadAllText((Join-Path $PWD 'CHANGELOG.md'))
+          if ($notes -notmatch "(?m)^## v$([regex]::Escape($ver))\s+\(\d{4}-\d{2}-\d{2}\)") {
+            Write-Host "::error::CHANGELOG.md has no dated entry for v$ver - add one like:  ## v$ver  ($(Get-Date -Format 'yyyy-MM-dd'))"; exit 1
+          }
+          if ('${{ github.event_name }}' -eq 'release') {
+            $tag = '${{ github.event.release.tag_name }}'.TrimStart('v', 'V')
+            if ($tag -ne $ver) { Write-Host "::error::Release tag v$tag doesn't match `$AppVersion '$ver' in the script"; exit 1 }
+          }
+          [IO.File]::AppendAllText($env:GITHUB_ENV, "VERSION=$ver`n")
+          Write-Host "Script OK - version $ver"
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build the installer
+        shell: powershell
+        run: |
+          $iscc = Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $iscc) { Write-Host '::error::ISCC.exe not found'; exit 1 }
+          & $iscc.FullName "/DAppVersion=$env:VERSION" 'installer\ClaudeSwitcher.iss'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem installer\Output\*.exe | ForEach-Object { "$($_.Name)  SHA-256 $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeSwitcher-Setup-${{ env.VERSION }}
+          path: installer/Output/*.exe
+
+      - name: Attach the installer to the release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file = (Get-ChildItem installer\Output\*.exe | Select-Object -First 1).FullName
+          gh release upload '${{ github.event.release.tag_name }}' $file --clobber
