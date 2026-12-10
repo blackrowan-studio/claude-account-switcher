@@ -1,5 +1,5 @@
 ; Claude Account Switcher - setup program
-; Built by the GitHub Actions workflow in .github/workflows/build.yml with Inno Setup 6.5 or later:
+; Built by the GitHub Actions workflow in .github/workflows/build.yml with Inno Setup 6:
 ;   ISCC.exe /DAppVersion=1.4 installer\ClaudeSwitcher.iss
 ; Installs for the current Windows user only (no admin rights), then runs ClaudeSwitcher.ps1 -Install
 ; hidden, so nobody needs a console window or PowerShell.
@@ -56,7 +56,7 @@ var
 
 function IsSetUp: Boolean;
 begin
-  { config.json exists once the switcher has been set up; setup then keeps the existing accounts. }
+  // config.json exists once the switcher has been set up; setup then keeps the existing accounts.
   Result := FileExists(ExpandConstant('{localappdata}\ClaudeSwitcher\config.json'));
 end;
 
@@ -83,7 +83,7 @@ var
   I: Integer;
   C: String;
 begin
-  { Same rule as the script: starts with a letter or number; letters, numbers, spaces, . _ - ; up to 30 characters. }
+  // Same rule as the script: starts with a letter or number; letters, numbers, spaces, . _ - ; up to 30 characters.
   Result := (Length(S) >= 1) and (Length(S) <= 30);
   if not Result then Exit;
   for I := 1 to Length(S) do begin
@@ -148,13 +148,13 @@ begin
       Params := Params + ' -CurrentProfile "' + Trim(NamesPage.Values[0]) +
         '" -OtherProfiles "' + Trim(NamesPage.Values[1]) + '"';
     WizardForm.StatusLabel.Caption := 'Setting up Claude Switcher...';
-    { 64-bit PowerShell on 64-bit Windows ({sysnative}), so the script can see Claude's processes. }
+    // 64-bit PowerShell on 64-bit Windows ({sysnative}), so the script can see Claude's processes.
     if not Exec(ExpandConstant('{sysnative}\WindowsPowerShell\v1.0\powershell.exe'), Params,
                 ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, Code) then begin
       Log('Could not start PowerShell: ' + SysErrorMessage(Code));
       SetupFailed := True;
     end else if Code <> 0 then begin
-      { The script has already shown a pop-up saying what went wrong. }
+      // The script has already shown a pop-up saying what went wrong.
       Log('ClaudeSwitcher.ps1 -Install exited with code ' + IntToStr(Code));
       SetupFailed := True;
     end;
