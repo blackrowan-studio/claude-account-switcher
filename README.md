@@ -49,7 +49,7 @@ That's it — no zip files, no scripts to run, no admin rights. You get:
 - The tray icon starts by itself when you sign in to Windows.
 
 <p>
-  <img src="docs/images/tray-icon.png" alt="The switcher's icon in the Windows tray: its icon with a colored letter badge" height="120">
+  <img src="docs/images/tray-icon.png" alt="The Windows tray: Claude Wake's mic on the left, the switcher's curved arrows with a blue W badge" height="60">
   &nbsp;&nbsp;
   <img src="docs/images/tray-menu.png" alt="Right-click menu of the switcher's tray icon: switch accounts, web, settings, backups and more" height="300">
 </p>
