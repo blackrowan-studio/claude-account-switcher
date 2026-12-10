@@ -118,6 +118,28 @@ To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 Start menu → **Claude Switcher** → **Uninstall Claude Switcher** (or Windows Settings → Apps). Claude stays signed in to whichever account is open. Your other saved accounts and backups are kept in `%LOCALAPPDATA%\ClaudeSwitcher` — reinstall and they come back, or delete that folder yourself.
 
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> FAQ
+
+**Is it safe to use on a work PC?** It runs as your Windows user, needs no admin rights and never sees your passwords. Check your company's policy on personal accounts first; [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) lists everything it touches.
+
+**Does it sign me out of anything?** No. Each account stays signed in on your PC until its session expires.
+
+**Why does Windows warn when I install it?** The installer isn't code-signed. See [Windows will warn you twice](#windows-will-warn-you-twice--thats-normal).
+
+**What if a Claude update breaks switching?** The switcher only moves Claude's own data folder, so most Claude updates don't affect it. If one does, [report it](https://github.com/blackrowan-studio/claude-account-switcher/issues/new/choose) and keep using Claude normally in the meantime.
+
+**Is it made by Anthropic?** No. It's a free community tool by Blackrowan Studio.
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Tested with
+
+| | |
+|---|---|
+| Windows 11 | Tested, December 2026 |
+| Windows 10 | Should work; not tested yet |
+| Claude desktop app | The current Windows version as of December 2026 |
+
+If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
+
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems?
 
 Right-click the tray icon → **Show status…** and click **Copy to clipboard**, then [open an issue](https://github.com/blackrowan-studio/claude-account-switcher/issues) and paste it in. **View log** in the same menu shows every switch.
