@@ -98,6 +98,22 @@ What changed in each version: **[CHANGELOG.md](CHANGELOG.md)** (also in the tray
 - Switching closes Claude. A Claude Code session running in the app stops (you're warned first). Cowork tasks keep running in the cloud but can't use this PC until you switch back to that account.
 - Check your organization's rules before adding a personal account on a work-managed PC.
 
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Security and privacy
+
+- It never sees your password or reads your sign-in token. It only moves Claude's own data folder on your PC, so saved sign-ins keep the Windows protection Claude gives them.
+- Nothing about you or your accounts is sent anywhere. The only network call is the daily update check to GitHub, which you can turn off.
+- Updates are installed only if they match the SHA-256 digest GitHub publishes, and every installer is built from this source by GitHub Actions.
+- Parked accounts stay signed in until their session expires, and there are more saved copies than with one account. Details: [Security](docs/OVERVIEW.md#security).
+
+To report a security problem privately, see [SECURITY.md](SECURITY.md).
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> For IT and firms
+
+- **Per user, no admin rights.** Installs to `%LOCALAPPDATA%\ClaudeSwitcher`; deploy in the user's context, after Claude is installed and signed in.
+- **Silent install:** `ClaudeSwitcher-Setup-<version>.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART` (the accounts are named Work and Personal).
+- **Network:** GitHub once a day for update checks, which you can turn off. Nothing else.
+- **Intune** settings, detection rule, silent uninstall and everything it touches: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Uninstall
 
 Start menu → **Claude Switcher** → **Uninstall Claude Switcher** (or Windows Settings → Apps). Claude stays signed in to whichever account is open. Your other saved accounts and backups are kept in `%LOCALAPPDATA%\ClaudeSwitcher` — reinstall and they come back, or delete that folder yourself.
