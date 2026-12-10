@@ -38,7 +38,7 @@ Each account keeps its own sign-in, settings, connector permissions and local Co
 
 Setup takes about two minutes and needs Windows 10 or 11 and the Claude desktop app from [claude.ai/download](https://claude.ai/download), signed in to one of your accounts.
 
-1. Download `ClaudeSwitcher-Setup-<version>.exe` from the [Releases page](https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest).
+1. Download `ClaudeSwitcher-Setup-<version>.exe` from the [Releases page](https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest). If Edge says it **"isn't commonly downloaded"**, point at the file in the Downloads panel and click **… → Keep → Show more → Keep anyway** (see below).
 2. Open Claude and make sure it's signed in to one of your accounts.
 3. Run the setup file. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway** (see below).
 4. Name the account that's signed in now (for example **Work**), then name your other account(s) (for example **Personal**; separate several with commas). Click through to finish.
@@ -49,7 +49,7 @@ Setup installs for your Windows user only, needs no admin rights, and never open
 - **Claude (Work)** and **Claude (Personal)** shortcuts on the desktop and in the Start menu. Each one opens Claude on that account, switching first if needed.
 - The **Ctrl+Alt+F8** shortcut to switch to your next account.
 
-**Why SmartScreen warns:** Windows warns about programs that aren't code-signed, and code-signing certificates cost hundreds of dollars a year. This is a free app, so it isn't signed. The full source is in the repository; you're welcome to give it to any AI assistant (or a person you trust) and ask what it does. Every installer on the Releases page is built from that source by GitHub's own build machines.
+**Why Windows warns (twice):** Microsoft Defender SmartScreen warns about programs that aren't code-signed and that it hasn't seen downloaded often. Code-signing certificates cost hundreds of dollars a year, and this is a free app, so it isn't signed. The warnings don't mean anything was found wrong with the file. You'll usually see one in Edge while downloading ("isn't commonly downloaded") and one when you run it ("Windows protected your PC"). They fade as more people download each release; each new version is a new file, so they can come back for a while after a release. Updates installed from inside the switcher usually don't show them, because it downloads and checks the file itself. The full source is in the repository; you're welcome to give it to any AI assistant (or a person you trust) and ask what it does. Every installer on the Releases page is built from that source by GitHub's own build machines.
 
 **First switch to a new account:** Claude closes and reopens signed out. Sign in to that account once. From then on it's saved and opens already signed in.
 
@@ -259,6 +259,8 @@ Most settings are in the tray menu; the rest are in `config.json` (tray > Settin
 | "The downloaded update didn't match the checksum" | The download was damaged or changed on the way. Nothing was installed. Try again later, or download the setup program from the Releases page |
 | A connector sign-in still opens in the wrong browser | Check tray > Settings > View link router log. Not listed at all: the router isn't the default, so click Finish link routing in the tray menu. Listed as everyday browser: pick a browser for that account under Settings > Web browser for ... |
 | Couldn't build the link router | Antivirus or a company policy blocked it. Nothing was changed; report it with the log |
+| Edge says the setup file "isn't commonly downloaded" | Normal for a new free app. In Edge's Downloads panel, point at the file and click **… → Keep → Show more → Keep anyway** |
+| "Windows protected your PC" when running setup | Normal for an app that isn't code-signed. Click **More info → Run anyway** |
 | Setup says it couldn't finish setting up | Usually Claude isn't installed or isn't signed in. Open Claude, sign in to one of your accounts, then run setup again |
 
 To see what the switcher found or did: tray > **Show status...** (version, accounts, link routing, updates and more; **Copy to clipboard** puts it all in one paste), or tray > **View log**. No PowerShell needed. To report a problem, [open an issue](https://github.com/TheRealBlackrowan/claude-account-switcher/issues) and paste the status in.

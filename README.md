@@ -16,9 +16,9 @@ The Claude desktop app holds one signed-in account at a time. Moving between a w
 
 **Needs:** Windows 10 or 11, and the Claude desktop app from [claude.ai/download](https://claude.ai/download), signed in to one of your accounts.
 
-1. **[Download the latest release](https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest)** — the file is called `ClaudeSwitcher-Setup-<version>.exe`.
+1. **[Download the latest release](https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest)** — the file is called ``ClaudeSwitcher-Setup-<version>.exe``.
 2. Open Claude and make sure it's signed in to one of your accounts.
-3. Run the setup file. Name the account Claude is signed in to now (e.g. **Work**) and your other account(s) (e.g. **Personal**), then click through.
+3. Run the setup file (Windows will show two safety prompts — [see below](#windows-will-warn-you-twice--thats-normal)). Name the account Claude is signed in to now (e.g. **Work**) and your other account(s) (e.g. **Personal**), then click through.
 
 That's it — no zip files, no scripts to run, no admin rights. You get:
 
@@ -30,11 +30,19 @@ That's it — no zip files, no scripts to run, no admin rights. You get:
 
 **First switch to a new account:** Claude closes and reopens signed out. Sign in once — from then on it's saved.
 
-### "Windows protected your PC"?
+### Windows will warn you twice — that's normal
 
-Windows SmartScreen shows this for programs that aren't code-signed. Code-signing certificates cost hundreds of dollars a year, and this is a free app, so it isn't signed. Click **More info → Run anyway**.
+Claude Account Switcher is new and free, so it isn't code-signed (signing certificates cost hundreds of dollars a year), and not many people have downloaded it yet. Microsoft Defender SmartScreen warns about any file like that. **The warnings don't mean anything was found wrong with the file** — only that Windows hasn't seen it often. You'll usually see two prompts:
 
-You don't have to take anyone's word for it being safe: the full source is in this repository — [`src/ClaudeSwitcher.ps1`](src/ClaudeSwitcher.ps1) and the [installer script](installer/ClaudeSwitcher.iss). Paste them into any AI assistant (or have someone you trust read them) and ask what they do. Every installer on the Releases page is built from this source by GitHub itself — see [the build workflow](.github/workflows/build.yml) and each release's build log.
+**1. While downloading, in Microsoft Edge:** *"`ClaudeSwitcher-Setup-<version>.exe` isn't commonly downloaded. Make sure you trust `ClaudeSwitcher-Setup-<version>.exe` before you open it."*
+In Edge's Downloads panel, point at the file, click **…** (More actions) → **Keep** → **Show more** → **Keep anyway**. Other browsers often download it without asking.
+
+**2. When you run it:** *"Windows protected your PC."*
+Click **More info** → **Run anyway**.
+
+These warnings fade as more people download each release. Each new version is a new file, so they can come back for a while after a release. Updates installed from inside the app usually don't show them, because the app downloads and checks the file itself.
+
+**Want to check it's safe yourself?** All the source is in this repository. Paste it into any AI assistant (or have someone you trust read it) and ask what it does. Every installer on the Releases page is built from this source by GitHub itself — see [the build workflow](.github/workflows/build.yml) and each release's build log.
 
 ## ✦ What it does
 
