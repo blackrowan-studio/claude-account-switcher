@@ -1,10 +1,26 @@
-# ⇄ Claude Account Switcher
+<p align="center">
+  <img src="docs/images/banner.png" alt="Claude Switcher: One Windows login. All your Claude accounts. A Blackrowan Studio project." width="100%">
+</p>
 
-**One Windows login. All your Claude accounts.**
-Switch the Claude desktop app between accounts — for example Work and Personal — in about two seconds, without signing out.
+<h1 align="center">Claude Account Switcher</h1>
 
-[![Sponsor](https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/TheRealBlackrowan)
-[![License: MIT](https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge)](LICENSE)
+<p align="center"><b>Switch the Claude desktop app between accounts, for example Work and Personal, in about two seconds, without signing out.</b></p>
+
+<p align="center">
+  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/TheRealBlackrowan/claude-account-switcher?style=for-the-badge&label=release&color=c42824"></a>
+  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/TheRealBlackrowan/claude-account-switcher/total?style=for-the-badge&color=3a3b42"></a>
+  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/TheRealBlackrowan/claude-account-switcher/build.yml?branch=main&style=for-the-badge&label=build"></a>
+  <a href="#-download-and-install"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge"></a>
+  <a href="https://github.com/sponsors/TheRealBlackrowan"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="docs/OVERVIEW.md">Guide</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">What's new</a> &nbsp;·&nbsp;
+  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/issues/new/choose">Report a problem</a>
+</p>
 
 > This is a free community tool. It is NOT made or supported by Anthropic.
 

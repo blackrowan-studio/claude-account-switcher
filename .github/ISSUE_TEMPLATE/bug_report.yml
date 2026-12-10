@@ -1,0 +1,57 @@
+name: Something isn't working
+description: Report a problem with Claude Account Switcher
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Claude Account Switcher is a free community tool, made in spare time, and NOT made or supported by Anthropic. Please don't include passwords, sign-in codes or other private details.
+  - type: input
+    id: version
+    attributes:
+      label: Claude Account Switcher version
+      description: "Right-click the tray icon; the version is in the first line"
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: accounts
+    attributes:
+      label: How many accounts do you switch between?
+      placeholder: "2 (Work, Personal)"
+    validations:
+      required: false
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or error messages
+      description: Drag pictures in here, or paste the text of any error message.
+    validations:
+      required: false
