@@ -7,14 +7,14 @@
 #ifndef AppVersion
   #define AppVersion "0.0"
 #endif
-#define RepoUrl "https://github.com/TheRealBlackrowan/claude-account-switcher"
+#define RepoUrl "https://github.com/blackrowan-studio/claude-account-switcher"
 
 [Setup]
 AppId={{C239B974-4911-4960-AA31-34072B29FD32}
 AppName=Claude Switcher
 AppVersion={#AppVersion}
 AppVerName=Claude Switcher {#AppVersion}
-AppPublisher=TheRealBlackrowan (free community tool, not made by Anthropic)
+AppPublisher=Blackrowan Studio (free community tool, not made by Anthropic)
 AppPublisherURL={#RepoUrl}
 AppSupportURL={#RepoUrl}/issues
 AppUpdatesURL={#RepoUrl}/releases
@@ -28,19 +28,23 @@ OutputBaseFilename=ClaudeSwitcher-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+WizardImageFile=images\wizard-large-100.bmp,images\wizard-large-150.bmp,images\wizard-large-200.bmp
+WizardSmallImageFile=images\wizard-small-100.bmp,images\wizard-small-150.bmp,images\wizard-small-200.bmp
+SetupIconFile=..\assets\claude-switcher.ico
 CloseApplications=no
 UninstallDisplayName=Claude Switcher
-UninstallDisplayIcon={uninstallexe}
+UninstallDisplayIcon={app}\claude-switcher.ico
 SetupLogging=yes
 
 [Files]
 Source: "..\src\ClaudeSwitcher.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\CHANGELOG.md"; DestDir: "{app}"; DestName: "RELEASE-NOTES.txt"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\assets\claude-switcher.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 ; The account shortcuts and the tray shortcut are made by the script itself (it knows the account names).
-Name: "{userprograms}\Claude Switcher\Uninstall Claude Switcher"; Filename: "{uninstallexe}"
+Name: "{userprograms}\Claude Switcher\Uninstall Claude Switcher"; Filename: "{uninstallexe}"; IconFilename: "{app}\claude-switcher.ico"
 
 [UninstallRun]
 ; Removes the tray icon, shortcuts, link router and settings. Saved accounts and backups are kept.

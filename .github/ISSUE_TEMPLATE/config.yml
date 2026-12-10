@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Read the guide first
-    url: https://github.com/TheRealBlackrowan/claude-account-switcher#readme
+    url: https://github.com/blackrowan-studio/claude-account-switcher#readme
     about: Setup, the Windows safety warnings, settings and troubleshooting.
   - name: Problems with Claude itself
     url: https://support.claude.com

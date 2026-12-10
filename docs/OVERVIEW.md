@@ -38,7 +38,7 @@ Each account keeps its own sign-in, settings, connector permissions and local Co
 
 Setup takes about two minutes and needs Windows 10 or 11 and the Claude desktop app from [claude.ai/download](https://claude.ai/download), signed in to one of your accounts.
 
-1. Download `ClaudeSwitcher-Setup-<version>.exe` from the [Releases page](https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest). If Edge says it **"isn't commonly downloaded"**, point at the file in the Downloads panel and click **… → Keep → Show more → Keep anyway** (see below).
+1. Download `ClaudeSwitcher-Setup-<version>.exe` from the [Releases page](https://github.com/blackrowan-studio/claude-account-switcher/releases/latest). If Edge says it **"isn't commonly downloaded"**, point at the file in the Downloads panel and click **… → Keep → Show more → Keep anyway** (see below).
 2. Open Claude and make sure it's signed in to one of your accounts.
 3. Run the setup file. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway** (see below).
 4. Name the account that's signed in now (for example **Work**), then name your other account(s) (for example **Personal**; separate several with commas). Click through to finish.
@@ -67,7 +67,7 @@ Setup installs for your Windows user only, needs no admin rights, and never open
 
 ## The tray icon and its menu
 
-**The icon.** It's the Claude app's own icon with a colored letter badge for the account that's open: blue **W** for the first account (Work), green **P** for the second (Personal); more accounts get purple, red, teal and gold. Hover over it to see the account name and the shortcut, for example *Claude: Work (Ctrl+Alt+F8 to switch)*. After every switch a pop-up says **Now on Personal** (or whichever account).
+**The icon.** It's the switcher's own icon (two curved arrows around red rowan berries) with a colored letter badge for the account that's open: blue **W** for the first account (Work), green **P** for the second (Personal); more accounts get purple, red, teal and gold. Hover over it to see the account name and the shortcut, for example *Claude: Work (Ctrl+Alt+F8 to switch)*. After every switch a pop-up says **Now on Personal** (or whichever account).
 
 ![The switcher's icon in the Windows tray, with a colored letter badge](images/tray-icon.png)
 
@@ -190,7 +190,7 @@ Every saved account is backed up automatically, so a bad Claude update or a fail
 
 ## Updates and rolling back
 
-The switcher checks this repository's [Releases page](https://github.com/TheRealBlackrowan/claude-account-switcher/releases) once a day and never installs anything without your click.
+The switcher checks this repository's [Releases page](https://github.com/blackrowan-studio/claude-account-switcher/releases) once a day and never installs anything without your click.
 
 **The update window** has three choices:
 
@@ -212,7 +212,7 @@ Closing the window with X asks again at the next daily check. The tray menu alwa
 
 **Turning checks off.** Untick **Settings > Check for updates automatically**. **Check for updates now** still works whenever you want it.
 
-**Rolling back.** Every release stays on the [Releases page](https://github.com/TheRealBlackrowan/claude-account-switcher/releases). Download an older setup program and run it. Your accounts and backups are kept; settings added by newer versions may need setting again.
+**Rolling back.** Every release stays on the [Releases page](https://github.com/blackrowan-studio/claude-account-switcher/releases). Download an older setup program and run it. Your accounts and backups are kept; settings added by newer versions may need setting again.
 
 **What changed in each version.** Every release ships with the release notes ([CHANGELOG.md](../CHANGELOG.md)): each version, the date it was released and what it changed or fixed, newest first. Open them from the tray menu > **What's new (release notes)**.
 
@@ -274,7 +274,7 @@ Most settings are in the tray menu; the rest are in `config.json` (tray > Settin
 | Switched, but Claude asks you to sign in to an account you'd saved | Sign in again; nothing else is affected. Then report it with the log |
 | "Just switched - a repeated switch request was ignored" | A second switch request came within 10 seconds of a switch. Nothing is wrong; switch again in a few seconds if you meant to |
 | The shortcut is already used by another program | Pick another one with the Hotkey setting |
-| Two Claude icons by the clock | Normal. One is the Claude app itself; the one with the colored letter badge is the switcher. Right-click the badged one to switch |
+| Two icons by the clock | Normal. One is the Claude app itself; the curved-arrows one with the colored letter badge is the switcher. Right-click it to switch |
 | The update check can't reach GitHub | Check your internet connection. Some company networks block api.github.com; you can always download new versions from the Releases page yourself |
 | "The downloaded update didn't match the checksum" | The download was damaged or changed on the way. Nothing was installed. Try again later, or download the setup program from the Releases page |
 | A connector sign-in still opens in the wrong browser | Check tray > Settings > View link router log. Not listed at all: the router isn't the default, so click Finish link routing in the tray menu. Listed as everyday browser: pick a browser for that account under Settings > Web browser for ... |
@@ -283,7 +283,7 @@ Most settings are in the tray menu; the rest are in `config.json` (tray > Settin
 | "Windows protected your PC" when running setup | Normal for an app that isn't code-signed. Click **More info → Run anyway** |
 | Setup says it couldn't finish setting up | Usually Claude isn't installed or isn't signed in. Open Claude, sign in to one of your accounts, then run setup again |
 
-To see what the switcher found or did: tray > **Show status...** (version, accounts, link routing, updates and more; **Copy to clipboard** puts it all in one paste), or tray > **View log**. No PowerShell needed. To report a problem, [open an issue](https://github.com/TheRealBlackrowan/claude-account-switcher/issues) and paste the status in.
+To see what the switcher found or did: tray > **Show status...** (version, accounts, link routing, updates and more; **Copy to clipboard** puts it all in one paste), or tray > **View log**. No PowerShell needed. To report a problem, [open an issue](https://github.com/blackrowan-studio/claude-account-switcher/issues) and paste the status in.
 
 ### Command line (optional, advanced)
 

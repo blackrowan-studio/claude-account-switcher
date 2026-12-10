@@ -38,7 +38,7 @@
     Version 1.4. Changes per version are in CHANGELOG.md (installed as RELEASE-NOTES.txt).
     Requires Windows 10/11 and Windows PowerShell 5.1 (powershell.exe).
     Settings live in %LOCALAPPDATA%\ClaudeSwitcher\config.json (tray menu > Settings > Edit settings file).
-    Source, releases and issues: https://github.com/TheRealBlackrowan/claude-account-switcher
+    Source, releases and issues: https://github.com/blackrowan-studio/claude-account-switcher
     Free community tool under the MIT license. It is NOT made or supported by Anthropic.
 #>
 [CmdletBinding(DefaultParameterSetName = 'Diagnose')]
@@ -74,7 +74,8 @@ $AppVersion = '1.4'
 $InstallDir   = Join-Path $env:LOCALAPPDATA 'ClaudeSwitcher'
 $ProfilesRoot = Join-Path $InstallDir 'profiles'      # same drive as Claude's data = instant moves
 $ConfigFile   = Join-Path $InstallDir 'config.json'
-$IconFile     = Join-Path $InstallDir 'claude.ico'
+$IconFile     = Join-Path $InstallDir 'claude-switcher.ico'   # the switcher's own icon, installed by setup
+$OldIconFile  = Join-Path $InstallDir 'claude.ico'            # 1.3 and earlier copied the Claude app's icon here
 $LogFile      = Join-Path $InstallDir 'switcher.log'
 $InstalledPs1 = Join-Path $InstallDir 'ClaudeSwitcher.ps1'
 $StartMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Claude Switcher'
@@ -113,7 +114,7 @@ $DefaultSettings = [ordered]@{
 }
 # Where new versions are published: the Releases page of the GitHub repository. Updates are downloaded
 # over HTTPS and checked against the SHA-256 digest GitHub computes for every release file.
-$GitHubRepo        = 'TheRealBlackrowan/claude-account-switcher'
+$GitHubRepo        = 'blackrowan-studio/claude-account-switcher'
 $ReleasesPage      = "https://github.com/$GitHubRepo/releases"
 $IssuesPage        = "https://github.com/$GitHubRepo/issues"
 $SetupAssetPattern = '^ClaudeSwitcher-Setup-[0-9.]+\.exe$'
@@ -1411,14 +1412,19 @@ function Get-OurShortcuts {
     }
 }
 
-function Save-ClaudeIcon($inst) {
+function Save-AppIcon {
+    # Setup puts claude-switcher.ico next to the script. When the script is run from a copy of the
+    # repository instead, take it from ..\assets. The old copy of the Claude app's icon is removed:
+    # the switcher has its own icon and doesn't use Anthropic's logo.
     try {
-        Add-Type -AssemblyName System.Drawing
-        $exe = Find-ClaudeExe $inst
-        if (-not $exe) { return }
-        $ico = [System.Drawing.Icon]::ExtractAssociatedIcon($exe.FullName)
-        $fs = [IO.File]::Create($IconFile); try { $ico.Save($fs) } finally { $fs.Close() }
-    } catch { Write-Log "Couldn't save the Claude icon: $($_.Exception.Message)" }
+        if (-not (Test-Path -LiteralPath $IconFile)) {
+            $here = Split-Path -Parent $PSCommandPath
+            foreach ($src in (Join-Path $here 'claude-switcher.ico'), (Join-Path $here '..\assets\claude-switcher.ico')) {
+                if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src $IconFile -Force; break }
+            }
+        }
+        Remove-Item -LiteralPath $OldIconFile -Force -ErrorAction SilentlyContinue
+    } catch { Write-Log "Couldn't set up the switcher icon: $($_.Exception.Message)" }
 }
 
 function Stop-OtherTrays {
@@ -1500,7 +1506,7 @@ function Install-Switcher {
     Invoke-UpgradeSteps
     Initialize-Settings
     Set-Setting 'LastClaudeVersion' "$($inst.Version)"
-    Save-ClaudeIcon $inst
+    Save-AppIcon
     try { Sync-LinkRouter } catch { Write-Host "Link routing couldn't be updated: $($_.Exception.Message)" -ForegroundColor Yellow }
 
     # Shortcuts
@@ -1570,7 +1576,7 @@ function Uninstall-Switcher {
     Get-OurShortcuts | ForEach-Object { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }
     if (Test-Path $StartMenuDir) { Remove-Item $StartMenuDir -Recurse -Force -ErrorAction SilentlyContinue }
     if ($inst -and $active) { Remove-Item (Join-Path $inst.DataDir $MarkerName) -Force -ErrorAction SilentlyContinue }
-    foreach ($f in $ConfigFile, $IconFile, $InstalledPs1) { Remove-Item $f -Force -ErrorAction SilentlyContinue }
+    foreach ($f in $ConfigFile, $IconFile, $OldIconFile, $InstalledPs1) { Remove-Item $f -Force -ErrorAction SilentlyContinue }
     Write-Log 'Uninstalled'
     Write-Host 'Removed. Shortcuts, tray icon and settings are gone.' -ForegroundColor Green
     if (-not $parked) { Write-Host "You can delete $InstallDir if you like (it only holds the log now)." }
@@ -1653,7 +1659,7 @@ function Show-StatusWindow {
 $BadgeColors = @('#2563EB', '#16A34A', '#9333EA', '#DC2626', '#0D9488', '#CA8A04')   # by account order
 
 function New-AccountIcon([string]$name, [int]$index, $baseIcon) {
-    # The Claude icon with a colored badge and the account's first letter in the corner.
+    # The switcher's icon with a colored badge and the account's first letter in the corner.
     Add-Type -AssemblyName System.Drawing
     $bmp = New-Object System.Drawing.Bitmap 32, 32
     $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -1741,8 +1747,7 @@ function Start-Tray {
 
     $base = $null
     try {
-        if (Test-Path $IconFile) { $base = New-Object System.Drawing.Icon($IconFile) }
-        else { $exe = Find-ClaudeExe (Get-ClaudeInstall); if ($exe) { $base = [System.Drawing.Icon]::ExtractAssociatedIcon($exe.FullName) } }
+        if (Test-Path $IconFile) { $base = New-Object System.Drawing.Icon($IconFile, 32, 32) }
     } catch {}
     $ni = New-Object System.Windows.Forms.NotifyIcon
     $ni.Icon = if ($base) { $base } else { [System.Drawing.SystemIcons]::Application }

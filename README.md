@@ -7,19 +7,19 @@
 <p align="center"><b>Switch the Claude desktop app between accounts, for example Work and Personal, in about two seconds, without signing out.</b></p>
 
 <p align="center">
-  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/TheRealBlackrowan/claude-account-switcher?style=for-the-badge&label=release&color=c42824"></a>
-  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/TheRealBlackrowan/claude-account-switcher/total?style=for-the-badge&color=3a3b42"></a>
-  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/TheRealBlackrowan/claude-account-switcher/build.yml?branch=main&style=for-the-badge&label=build"></a>
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/blackrowan-studio/claude-account-switcher?style=for-the-badge&label=release&color=c42824"></a>
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/blackrowan-studio/claude-account-switcher/total?style=for-the-badge&color=3a3b42"></a>
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/blackrowan-studio/claude-account-switcher/build.yml?branch=main&style=for-the-badge&label=build"></a>
   <a href="#-download-and-install"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge"></a>
   <a href="https://github.com/sponsors/TheRealBlackrowan"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
   <a href="docs/OVERVIEW.md">Guide</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">What's new</a> &nbsp;·&nbsp;
-  <a href="https://github.com/TheRealBlackrowan/claude-account-switcher/issues/new/choose">Report a problem</a>
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/issues/new/choose">Report a problem</a>
 </p>
 
 > This is a free community tool. It is NOT made or supported by Anthropic.
@@ -34,7 +34,7 @@ The Claude desktop app holds one signed-in account at a time. Moving between a w
 
 **Needs:** Windows 10 or 11, and the Claude desktop app from [claude.ai/download](https://claude.ai/download), signed in to one of your accounts.
 
-1. **[Download the latest release](https://github.com/TheRealBlackrowan/claude-account-switcher/releases/latest)** — the file is called ``ClaudeSwitcher-Setup-<version>.exe``.
+1. **[Download the latest release](https://github.com/blackrowan-studio/claude-account-switcher/releases/latest)** — the file is called ``ClaudeSwitcher-Setup-<version>.exe``.
 2. Open Claude and make sure it's signed in to one of your accounts.
 3. Run the setup file (Windows will show two safety prompts — [see below](#windows-will-warn-you-twice--thats-normal)). Name the account Claude is signed in to now (e.g. **Work**) and your other account(s) (e.g. **Personal**), then click through.
 
@@ -44,14 +44,14 @@ The Claude desktop app holds one signed-in account at a time. Moving between a w
 
 That's it — no zip files, no scripts to run, no admin rights. You get:
 
-- A Claude icon by the clock (look under the **^** arrow) with a colored letter badge for the open account (**W**, **P**, …). Right-click it to switch.
+- The switcher's icon (two curved arrows) by the clock (look under the **^** arrow) with a colored letter badge for the open account (**W**, **P**, …). Right-click it to switch.
 - **Ctrl+Alt+F8** to switch to your next account (on laptops where F8 is a media key, add **Fn**).
 - A **"Now on …"** pop-up after every switch.
 - **Claude (Work)** and **Claude (Personal)** shortcuts on your desktop and in the Start menu.
 - The tray icon starts by itself when you sign in to Windows.
 
 <p>
-  <img src="docs/images/tray-icon.png" alt="The switcher's icon in the Windows tray: the Claude icon with a colored letter badge" height="120">
+  <img src="docs/images/tray-icon.png" alt="The switcher's icon in the Windows tray: its icon with a colored letter badge" height="120">
   &nbsp;&nbsp;
   <img src="docs/images/tray-menu.png" alt="Right-click menu of the switcher's tray icon: switch accounts, web, settings, backups and more" height="300">
 </p>
@@ -106,7 +106,7 @@ Start menu → **Claude Switcher** → **Uninstall Claude Switcher** (or Windows
 
 ## Problems?
 
-Right-click the tray icon → **Show status…** and click **Copy to clipboard**, then [open an issue](https://github.com/TheRealBlackrowan/claude-account-switcher/issues) and paste it in. **View log** in the same menu shows every switch.
+Right-click the tray icon → **Show status…** and click **Copy to clipboard**, then [open an issue](https://github.com/blackrowan-studio/claude-account-switcher/issues) and paste it in. **View log** in the same menu shows every switch.
 
 ## Works well with
 
