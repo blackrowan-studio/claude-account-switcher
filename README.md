@@ -92,7 +92,7 @@ Right-click the tray icon → **Show status…** and click **Copy to clipboard**
 
 ## Works well with
 
-**[Claude Wake](https://github.com/TheRealBlackrowan/claude-wake)** — say "Hey Claude" to open Claude in voice mode, and "Hey switch" to switch accounts hands-free.
+**[Claude Wake](https://github.com/blackrowan-studio/claude-wake)** — say "Hey Claude" to open Claude in voice mode, and "Hey switch" to switch accounts hands-free.
 
 ## ♥ Support
 

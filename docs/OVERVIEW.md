@@ -130,7 +130,7 @@ A switch takes about 2 seconds plus Claude's own start-up time.
 
 **Ways to switch:** the tray menu, **Ctrl+Alt+F8** (cycles to the next account; on laptops where F8 is a media key, hold Fn too), or the **Claude (name)** desktop and Start menu shortcuts.
 
-**Switch cooldown (new in 1.4).** A second switch request within 10 seconds of a switch is ignored. Why: a voice command heard twice (for example "Hey switch" in [Claude Wake](https://github.com/TheRealBlackrowan/claude-wake)) used to start a second switch the moment the first finished, closing the Claude that had just opened while it still held its cache files, and the switch failed with "Access is denied". Change the time with the `SwitchCooldownSeconds` setting; 0 turns it off.
+**Switch cooldown (new in 1.4).** A second switch request within 10 seconds of a switch is ignored. Why: a voice command heard twice (for example "Hey switch" in [Claude Wake](https://github.com/blackrowan-studio/claude-wake)) used to start a second switch the moment the first finished, closing the Claude that had just opened while it still held its cache files, and the switch failed with "Access is denied". Change the time with the `SwitchCooldownSeconds` setting; 0 turns it off.
 
 **Why caches stay behind (new in 1.4).** Cache, Code Cache, GPUCache and similar folders hold throwaway files that Claude rebuilds. They were also the files most likely to still be held open by a closing helper process, which could make a whole switch fail. Not moving them makes switches more reliable and changes nothing about what each account keeps.
 
