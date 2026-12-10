@@ -66,10 +66,6 @@ In Edge's Downloads panel, point at the file, click **…** (More actions) → *
 **2. When you run it:** *"Windows protected your PC."*
 Click **More info** → **Run anyway**.
 
-<img src="docs/images/smartscreen-steps.png" alt="Windows protected your PC: click More info, then Run anyway" width="720">
-
-*What it looks like (illustration).*
-
 These warnings fade as more people download each release. Each new version is a new file, so they can come back for a while after a release. Updates installed from inside the app usually don't show them, because the app downloads and checks the file itself.
 
 **Want to check it's safe yourself?** All the source is in this repository. Paste it into any AI assistant (or have someone you trust read it) and ask what it does. Every installer on the Releases page is built from this source by GitHub itself — see [the build workflow](.github/workflows/build.yml) and each release's build log.
