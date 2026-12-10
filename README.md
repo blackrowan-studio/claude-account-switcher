@@ -24,6 +24,8 @@
 
 > This is a free community tool. It is NOT made or supported by Anthropic.
 
+**Who it's for:** anyone with more than one Claude account on one Windows PC, such as a work account and a personal one. At a firm, it keeps company work, connectors and files on the work account, and personal use separate, without signing out and back in.
+
 ---
 
 The Claude desktop app holds one signed-in account at a time. Moving between a work and a personal account normally means signing out and back in, approving things again, and risking work or connectors landing on the wrong account. Claude Account Switcher keeps a saved copy of each account's sign-in on your PC and swaps them for you.
