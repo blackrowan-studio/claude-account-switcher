@@ -7,16 +7,14 @@
 <p align="center"><b>Switch the Claude desktop app between accounts, for example Work and Personal, in about two seconds, without signing out.</b></p>
 
 <p align="center">
-  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/blackrowan-studio/claude-account-switcher?style=for-the-badge&label=release&color=c42824"></a>
-  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/blackrowan-studio/claude-account-switcher/total?style=for-the-badge&color=3a3b42"></a>
-  <a href="https://github.com/blackrowan-studio/claude-account-switcher/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/blackrowan-studio/claude-account-switcher/build.yml?branch=main&style=for-the-badge&label=build"></a>
-  <a href="#-download-and-install"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge"></a>
-  <a href="https://github.com/sponsors/TheRealBlackrowan"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge"></a>
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/blackrowan-studio/claude-account-switcher?label=release&style=flat-square&labelColor=16171b&color=3a3b42&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNyAtMzcgNzMgNzMiPjxwYXRoIGQ9Ik0wLjkgNC4xIDUuNSAzLjEgOS42IDEuMSAxMy4xIC0xLjcgMTUuNyAtNS4yIDE3LjQgLTkuMSAxOC4xIC0xMy4yIDE3LjggLTE3LjMgMTYuNiAtMjEuMCAxNC42IC0yNC4zIDEyLjAgLTI3LjAgOC45IC0yOC45IDUuNSAtMzAuMCAyLjAgLTMwLjIgLTEuMyAtMjkuNyAtNC4yIC0yOC40IC02LjggLTI2LjUgLTguNyAtMjQuMSAtOS45IC0yMS41IC0xMC41IC0xOC43IC0xMC40IC0xNS45IC05LjcgLTEzLjQgLTguNCAtMTEuMiAtNi43IC05LjQgLTQuNyAtOC4yIC0yLjYgLTcuNSAtMC40IC03LjMgMS42IC03LjcgMy40IC04LjQgNC44IC05LjYgNS45IC0xMS4wIDYuNSAtMTIuNSA2LjggLTE0LjAgNi42IC0xNS41IDYuMSAtMTYuNyA1LjQgLTE3LjggNC41IC0xOC41IE0wLjkgNC4xIC0wLjUgOC41IC0wLjkgMTMuMSAtMC4xIDE3LjUgMS42IDIxLjUgNC4xIDI0LjkgNy4zIDI3LjYgMTAuOSAyOS40IDE0LjggMzAuMiAxOC43IDMwLjIgMjIuMyAyOS4yIDI1LjUgMjcuNSAyOC4xIDI1LjEgMzAuMSAyMi4yIDMxLjMgMTkuMSAzMS42IDE1LjggMzEuMiAxMi43IDMwLjIgOS45IDI4LjUgNy40IDI2LjMgNS41IDIzLjkgNC4zIDIxLjMgMy42IDE4LjggMy42IDE2LjQgNC4yIDE0LjMgNS4zIDEyLjcgNi44IDExLjUgOC42IDEwLjggMTAuNSAxMC41IDEyLjQgMTAuOCAxNC4zIDExLjUgMTUuOSAxMi41IDE3LjIgMTMuNyAxOC4yIDE1LjAgMTguOCAxNi40IDE5LjAgMTcuNiAxOC45IDE4LjcgMTguNSBNMC45IDQuMSAtMi4yIDAuNiAtNi4wIC0yLjAgLTEwLjIgLTMuNiAtMTQuNSAtNC4xIC0xOC43IC0zLjYgLTIyLjYgLTIuMiAtMjYuMCAwLjEgLTI4LjcgMy4wIC0zMC41IDYuNCAtMzEuNSAxMC4wIC0zMS42IDEzLjcgLTMwLjkgMTcuMiAtMjkuNCAyMC4zIC0yNy4yIDIyLjggLTI0LjYgMjQuOCAtMjEuNyAyNi4wIC0xOC43IDI2LjUgLTE1LjggMjYuMyAtMTMuMSAyNS40IC0xMC43IDIzLjkgLTguOSAyMi4wIC03LjYgMTkuOCAtNi45IDE3LjQgLTYuOSAxNS4xIC03LjMgMTIuOSAtOC4yIDEwLjkgLTkuNiA5LjQgLTExLjEgOC4yIC0xMi45IDcuNSAtMTQuNiA3LjMgLTE2LjIgNy41IC0xNy43IDguMSAtMTguOSA4LjkgLTE5LjcgMTAuMCAtMjAuMiAxMS4xIC0yMC40IDEyLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="></a>
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/blackrowan-studio/claude-account-switcher/build.yml?branch=main&label=build&style=flat-square&labelColor=16171b&color=3a3b42&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNyAtMzcgNzMgNzMiPjxwYXRoIGQ9Ik0wLjkgNC4xIDUuNSAzLjEgOS42IDEuMSAxMy4xIC0xLjcgMTUuNyAtNS4yIDE3LjQgLTkuMSAxOC4xIC0xMy4yIDE3LjggLTE3LjMgMTYuNiAtMjEuMCAxNC42IC0yNC4zIDEyLjAgLTI3LjAgOC45IC0yOC45IDUuNSAtMzAuMCAyLjAgLTMwLjIgLTEuMyAtMjkuNyAtNC4yIC0yOC40IC02LjggLTI2LjUgLTguNyAtMjQuMSAtOS45IC0yMS41IC0xMC41IC0xOC43IC0xMC40IC0xNS45IC05LjcgLTEzLjQgLTguNCAtMTEuMiAtNi43IC05LjQgLTQuNyAtOC4yIC0yLjYgLTcuNSAtMC40IC03LjMgMS42IC03LjcgMy40IC04LjQgNC44IC05LjYgNS45IC0xMS4wIDYuNSAtMTIuNSA2LjggLTE0LjAgNi42IC0xNS41IDYuMSAtMTYuNyA1LjQgLTE3LjggNC41IC0xOC41IE0wLjkgNC4xIC0wLjUgOC41IC0wLjkgMTMuMSAtMC4xIDE3LjUgMS42IDIxLjUgNC4xIDI0LjkgNy4zIDI3LjYgMTAuOSAyOS40IDE0LjggMzAuMiAxOC43IDMwLjIgMjIuMyAyOS4yIDI1LjUgMjcuNSAyOC4xIDI1LjEgMzAuMSAyMi4yIDMxLjMgMTkuMSAzMS42IDE1LjggMzEuMiAxMi43IDMwLjIgOS45IDI4LjUgNy40IDI2LjMgNS41IDIzLjkgNC4zIDIxLjMgMy42IDE4LjggMy42IDE2LjQgNC4yIDE0LjMgNS4zIDEyLjcgNi44IDExLjUgOC42IDEwLjggMTAuNSAxMC41IDEyLjQgMTAuOCAxNC4zIDExLjUgMTUuOSAxMi41IDE3LjIgMTMuNyAxOC4yIDE1LjAgMTguOCAxNi40IDE5LjAgMTcuNiAxOC45IDE4LjcgMTguNSBNMC45IDQuMSAtMi4yIDAuNiAtNi4wIC0yLjAgLTEwLjIgLTMuNiAtMTQuNSAtNC4xIC0xOC43IC0zLjYgLTIyLjYgLTIuMiAtMjYuMCAwLjEgLTI4LjcgMy4wIC0zMC41IDYuNCAtMzEuNSAxMC4wIC0zMS42IDEzLjcgLTMwLjkgMTcuMiAtMjkuNCAyMC4zIC0yNy4yIDIyLjggLTI0LjYgMjQuOCAtMjEuNyAyNi4wIC0xOC43IDI2LjUgLTE1LjggMjYuMyAtMTMuMSAyNS40IC0xMC43IDIzLjkgLTguOSAyMi4wIC03LjYgMTkuOCAtNi45IDE3LjQgLTYuOSAxNS4xIC03LjMgMTIuOSAtOC4yIDEwLjkgLTkuNiA5LjQgLTExLjEgOC4yIC0xMi45IDcuNSAtMTQuNiA3LjMgLTE2LjIgNy41IC0xNy43IDguMSAtMTguOSA4LjkgLTE5LjcgMTAuMCAtMjAuMiAxMS4xIC0yMC40IDEyLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-3a3b42?style=flat-square&labelColor=16171b&color=3a3b42&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNyAtMzcgNzMgNzMiPjxwYXRoIGQ9Ik0wLjkgNC4xIDUuNSAzLjEgOS42IDEuMSAxMy4xIC0xLjcgMTUuNyAtNS4yIDE3LjQgLTkuMSAxOC4xIC0xMy4yIDE3LjggLTE3LjMgMTYuNiAtMjEuMCAxNC42IC0yNC4zIDEyLjAgLTI3LjAgOC45IC0yOC45IDUuNSAtMzAuMCAyLjAgLTMwLjIgLTEuMyAtMjkuNyAtNC4yIC0yOC40IC02LjggLTI2LjUgLTguNyAtMjQuMSAtOS45IC0yMS41IC0xMC41IC0xOC43IC0xMC40IC0xNS45IC05LjcgLTEzLjQgLTguNCAtMTEuMiAtNi43IC05LjQgLTQuNyAtOC4yIC0yLjYgLTcuNSAtMC40IC03LjMgMS42IC03LjcgMy40IC04LjQgNC44IC05LjYgNS45IC0xMS4wIDYuNSAtMTIuNSA2LjggLTE0LjAgNi42IC0xNS41IDYuMSAtMTYuNyA1LjQgLTE3LjggNC41IC0xOC41IE0wLjkgNC4xIC0wLjUgOC41IC0wLjkgMTMuMSAtMC4xIDE3LjUgMS42IDIxLjUgNC4xIDI0LjkgNy4zIDI3LjYgMTAuOSAyOS40IDE0LjggMzAuMiAxOC43IDMwLjIgMjIuMyAyOS4yIDI1LjUgMjcuNSAyOC4xIDI1LjEgMzAuMSAyMi4yIDMxLjMgMTkuMSAzMS42IDE1LjggMzEuMiAxMi43IDMwLjIgOS45IDI4LjUgNy40IDI2LjMgNS41IDIzLjkgNC4zIDIxLjMgMy42IDE4LjggMy42IDE2LjQgNC4yIDE0LjMgNS4zIDEyLjcgNi44IDExLjUgOC42IDEwLjggMTAuNSAxMC41IDEyLjQgMTAuOCAxNC4zIDExLjUgMTUuOSAxMi41IDE3LjIgMTMuNyAxOC4yIDE1LjAgMTguOCAxNi40IDE5LjAgMTcuNiAxOC45IDE4LjcgMTguNSBNMC45IDQuMSAtMi4yIDAuNiAtNi4wIC0yLjAgLTEwLjIgLTMuNiAtMTQuNSAtNC4xIC0xOC43IC0zLjYgLTIyLjYgLTIuMiAtMjYuMCAwLjEgLTI4LjcgMy4wIC0zMC41IDYuNCAtMzEuNSAxMC4wIC0zMS42IDEzLjcgLTMwLjkgMTcuMiAtMjkuNCAyMC4zIC0yNy4yIDIyLjggLTI0LjYgMjQuOCAtMjEuNyAyNi4wIC0xOC43IDI2LjUgLTE1LjggMjYuMyAtMTMuMSAyNS40IC0xMC43IDIzLjkgLTguOSAyMi4wIC03LjYgMTkuOCAtNi45IDE3LjQgLTYuOSAxNS4xIC03LjMgMTIuOSAtOC4yIDEwLjkgLTkuNiA5LjQgLTExLjEgOC4yIC0xMi45IDcuNSAtMTQuNiA3LjMgLTE2LjIgNy41IC0xNy43IDguMSAtMTguOSA4LjkgLTE5LjcgMTAuMCAtMjAuMiAxMS4xIC0yMC40IDEyLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3b42?style=flat-square&labelColor=16171b&color=3a3b42&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNyAtMzcgNzMgNzMiPjxwYXRoIGQ9Ik0wLjkgNC4xIDUuNSAzLjEgOS42IDEuMSAxMy4xIC0xLjcgMTUuNyAtNS4yIDE3LjQgLTkuMSAxOC4xIC0xMy4yIDE3LjggLTE3LjMgMTYuNiAtMjEuMCAxNC42IC0yNC4zIDEyLjAgLTI3LjAgOC45IC0yOC45IDUuNSAtMzAuMCAyLjAgLTMwLjIgLTEuMyAtMjkuNyAtNC4yIC0yOC40IC02LjggLTI2LjUgLTguNyAtMjQuMSAtOS45IC0yMS41IC0xMC41IC0xOC43IC0xMC40IC0xNS45IC05LjcgLTEzLjQgLTguNCAtMTEuMiAtNi43IC05LjQgLTQuNyAtOC4yIC0yLjYgLTcuNSAtMC40IC03LjMgMS42IC03LjcgMy40IC04LjQgNC44IC05LjYgNS45IC0xMS4wIDYuNSAtMTIuNSA2LjggLTE0LjAgNi42IC0xNS41IDYuMSAtMTYuNyA1LjQgLTE3LjggNC41IC0xOC41IE0wLjkgNC4xIC0wLjUgOC41IC0wLjkgMTMuMSAtMC4xIDE3LjUgMS42IDIxLjUgNC4xIDI0LjkgNy4zIDI3LjYgMTAuOSAyOS40IDE0LjggMzAuMiAxOC43IDMwLjIgMjIuMyAyOS4yIDI1LjUgMjcuNSAyOC4xIDI1LjEgMzAuMSAyMi4yIDMxLjMgMTkuMSAzMS42IDE1LjggMzEuMiAxMi43IDMwLjIgOS45IDI4LjUgNy40IDI2LjMgNS41IDIzLjkgNC4zIDIxLjMgMy42IDE4LjggMy42IDE2LjQgNC4yIDE0LjMgNS4zIDEyLjcgNi44IDExLjUgOC42IDEwLjggMTAuNSAxMC41IDEyLjQgMTAuOCAxNC4zIDExLjUgMTUuOSAxMi41IDE3LjIgMTMuNyAxOC4yIDE1LjAgMTguOCAxNi40IDE5LjAgMTcuNiAxOC45IDE4LjcgMTguNSBNMC45IDQuMSAtMi4yIDAuNiAtNi4wIC0yLjAgLTEwLjIgLTMuNiAtMTQuNSAtNC4xIC0xOC43IC0zLjYgLTIyLjYgLTIuMiAtMjYuMCAwLjEgLTI4LjcgMy4wIC0zMC41IDYuNCAtMzEuNSAxMC4wIC0zMS42IDEzLjcgLTMwLjkgMTcuMiAtMjkuNCAyMC4zIC0yNy4yIDIyLjggLTI0LjYgMjQuOCAtMjEuNyAyNi4wIC0xOC43IDI2LjUgLTE1LjggMjYuMyAtMTMuMSAyNS40IC0xMC43IDIzLjkgLTguOSAyMi4wIC03LjYgMTkuOCAtNi45IDE3LjQgLTYuOSAxNS4xIC03LjMgMTIuOSAtOC4yIDEwLjkgLTkuNiA5LjQgLTExLjEgOC4yIC0xMi45IDcuNSAtMTQuNiA3LjMgLTE2LjIgNy41IC0xNy43IDguMSAtMTguOSA4LjkgLTE5LjcgMTAuMCAtMjAuMiAxMS4xIC0yMC40IDEyLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/blackrowan-studio/claude-account-switcher/releases/latest"><b>Download for Windows</b></a> &nbsp;·&nbsp;
   <a href="docs/OVERVIEW.md">Guide</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">What's new</a> &nbsp;·&nbsp;
   <a href="https://github.com/blackrowan-studio/claude-account-switcher/issues/new/choose">Report a problem</a>
@@ -26,11 +24,11 @@
 
 **Who it's for:** anyone with more than one Claude account on one Windows PC, such as a work account and a personal one. At a firm, it keeps company work, connectors and files on the work account, and personal use separate, without signing out and back in.
 
----
+<p align="center"><img src="docs/images/celtic/divider.svg" alt="" width="420"></p>
 
 The Claude desktop app holds one signed-in account at a time. Moving between a work and a personal account normally means signing out and back in, approving things again, and risking work or connectors landing on the wrong account. Claude Account Switcher keeps a saved copy of each account's sign-in on your PC and swaps them for you.
 
-## ⬇ Download and install
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Download and install
 
 **Needs:** Windows 10 or 11, and the Claude desktop app from [claude.ai/download](https://claude.ai/download), signed in to one of your accounts.
 
@@ -80,7 +78,7 @@ These warnings fade as more people download each release. Each new version is a 
 
 **Want to check it's safe yourself?** All the source is in this repository. Paste it into any AI assistant (or have someone you trust read it) and ask what it does. Every installer on the Releases page is built from this source by GitHub itself — see [the build workflow](.github/workflows/build.yml) and each release's build log.
 
-## ✦ What it does
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> What it does
 
 - **Switch accounts** from the tray menu, the hotkey, or the desktop shortcuts. Each account keeps its own sign-in, settings, connector permissions and local Cowork / Claude Code sessions. Chat history lives online and is never touched.
 - **Safe swaps.** Every switch closes Claude fully, checks nothing it's about to move is in use (and cancels *before* moving anything if it is), records each move, and puts everything back if any step fails. It never deletes account data.
@@ -94,34 +92,41 @@ These warnings fade as more people download each release. Each new version is a 
 Full guide — setup, every menu item, link routing, backups, settings and troubleshooting, and *why* each feature exists: **[docs/OVERVIEW.md](docs/OVERVIEW.md)**.
 What changed in each version: **[CHANGELOG.md](CHANGELOG.md)** (also in the tray menu → *What's new*).
 
-## Important
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Important
 
 - Always switch with the tray icon, the hotkey or the shortcuts. **Don't use "Log out" inside Claude** — that signs out whichever account is open.
 - Switching closes Claude. A Claude Code session running in the app stops (you're warned first). Cowork tasks keep running in the cloud but can't use this PC until you switch back to that account.
 - Check your organization's rules before adding a personal account on a work-managed PC.
 
-## Uninstall
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Uninstall
 
 Start menu → **Claude Switcher** → **Uninstall Claude Switcher** (or Windows Settings → Apps). Claude stays signed in to whichever account is open. Your other saved accounts and backups are kept in `%LOCALAPPDATA%\ClaudeSwitcher` — reinstall and they come back, or delete that folder yourself.
 
-## Problems?
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems?
 
 Right-click the tray icon → **Show status…** and click **Copy to clipboard**, then [open an issue](https://github.com/blackrowan-studio/claude-account-switcher/issues) and paste it in. **View log** in the same menu shows every switch.
 
-## Works well with
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Works well with
 
 **[Claude Wake](https://github.com/blackrowan-studio/claude-wake)** — say "Hey Claude" to open Claude in voice mode, and "Hey switch" to switch accounts hands-free.
 
-## ♥ Support
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Support
 
 Claude Account Switcher is free, and always will be. If it's useful to you, you can help keep it maintained by **[sponsoring the project on GitHub](https://github.com/sponsors/TheRealBlackrowan)**. Thank you!
 
-## About
+<p align="center"><img src="docs/images/celtic/divider.svg" alt="" width="420"></p>
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> About
 
 Claude Account Switcher was designed and directed by **Noel Mabry** and built with AI assistance (developed in collaboration with Claude). All design, feature and release decisions are the author's.
 
 "Claude" and "Anthropic" are trademarks of Anthropic, PBC. This project isn't affiliated with or endorsed by Anthropic.
 
-## License
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> License
 
 [MIT](LICENSE) — free to use, copy, modify and share.
+
+<p align="center">
+  <a href="https://github.com/blackrowan-studio"><img src="docs/images/celtic/blackrowan.png" alt="Blackrowan Studio" width="56"></a><br>
+  <sub>A <a href="https://github.com/blackrowan-studio">Blackrowan Studio</a> project · Free and open source · Not made or supported by Anthropic</sub>
+</p>
