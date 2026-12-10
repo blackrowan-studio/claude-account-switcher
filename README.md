@@ -36,10 +36,6 @@ The Claude desktop app holds one signed-in account at a time. Moving between a w
 2. Open Claude and make sure it's signed in to one of your accounts.
 3. Run the setup file (Windows will show two safety prompts — [see below](#windows-will-warn-you-twice--thats-normal)). Name the account Claude is signed in to now (e.g. **Work**) and your other account(s) (e.g. **Personal**), then click through.
 
-<img src="docs/images/setup-names.png" alt="Setup asks for a name for the account Claude is signed in to (Work) and your other accounts (Personal)" width="480">
-
-*Setup's account-names page (illustration).*
-
 That's it — no zip files, no scripts to run, no admin rights. You get:
 
 - The switcher's icon (two curved arrows) by the clock (look under the **^** arrow) with a colored letter badge for the open account (**W**, **P**, …). Right-click it to switch.
@@ -153,6 +149,18 @@ If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Works well with
 
 **[Claude Wake](https://github.com/blackrowan-studio/claude-wake)** — say "Hey Claude" to open Claude in voice mode, and "Hey switch" to switch accounts hands-free.
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> How it was built
+
+Claude Account Switcher is real, shipped software built with AI, with a person in charge of every decision.
+
+- **Who did what.** Noel Mabry wrote the requirements and the build specs, made every design and release decision, and tested each build on a real Windows PC with two Claude accounts. Claude, Anthropic's AI assistant, wrote most of the code and documentation from those specs.
+- **Decisions that came from testing:**
+  - A voice command heard twice once started two switches at once and failed with "Access is denied". The fix was a switch cooldown, and leaving Claude's throwaway cache folders behind instead of moving them.
+  - Moving from a shared network drive to public GitHub releases, the original per-PC signing key was replaced with GitHub's SHA-256 digest check, so anyone can update safely.
+  - The switcher got its own icon instead of Claude's logo, so it doesn't look like an official Anthropic product.
+  - Bug reports cut web addresses down to the site name, after a test report showed private company links in the link-routing log.
+- **How each release ships.** Every change is built by GitHub Actions from this source, test-installed on Windows, and recorded in the [changelog](CHANGELOG.md) with what it fixes and why.
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Support
 
