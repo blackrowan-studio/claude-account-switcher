@@ -140,9 +140,15 @@ Start menu → **Claude Switcher** → **Uninstall Claude Switcher** (or Windows
 
 If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
 
-## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems?
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems? Report them in two clicks
 
-Right-click the tray icon → **Show status…** and click **Copy to clipboard**, then [open an issue](https://github.com/blackrowan-studio/claude-account-switcher/issues) and paste it in. **View log** in the same menu shows every switch.
+1. If you can, turn on **Detailed logging** first (tray → **Settings** → **Detailed logging (for bug reports)**) and make the problem happen again. It adds extra detail to the log; turn it off afterwards.
+2. Right-click the tray icon → **Report a problem…** and choose:
+   - **Email it**: opens an email to **blackrowan.studio@gmail.com** with the address, subject and a short form filled in. With classic Outlook the report is already attached. With anything else (new Outlook, Gmail in a browser) a folder window opens with the report selected, so you drag it into the email. Windows doesn't let other apps attach files in new Outlook.
+   - **Open on GitHub**: opens the issue form, with the report ready to drag in.
+   - **Just save the file**: puts it on your Desktop.
+
+**What's in the report:** one text file with the switcher's version, your Windows version, its status and settings, and its recent log. It never includes passwords or sign-ins, and your Windows user name, PC name and email addresses are blanked out. Open it and read it before you send it if you like.
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Works well with
 

@@ -35,7 +35,7 @@
     .\ClaudeSwitcher.ps1 -LinkRouter on       # send Claude's links to each account's browser (also: off, status)
 
 .NOTES
-    Version 1.4.1. Changes per version are in CHANGELOG.md (installed as RELEASE-NOTES.txt).
+    Version 1.5. Changes per version are in CHANGELOG.md (installed as RELEASE-NOTES.txt).
     Requires Windows 10/11 and Windows PowerShell 5.1 (powershell.exe).
     Settings live in %LOCALAPPDATA%\ClaudeSwitcher\config.json (tray menu > Settings > Edit settings file).
     Source, releases and issues: https://github.com/blackrowan-studio/claude-account-switcher
@@ -68,7 +68,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$AppVersion = '1.4.1'
+$AppVersion = '1.5'
 
 # ---- Locations ------------------------------------------------------------------------------
 $InstallDir   = Join-Path $env:LOCALAPPDATA 'ClaudeSwitcher'
@@ -108,6 +108,7 @@ $DefaultSettings = [ordered]@{
     ExtraSharedItems   = @()            # extra top-level items both accounts share (advanced - see README)
     UpdateSource       = ''             # '' = check GitHub releases once a day; 'off' = no update checks
     SwitchCooldownSeconds = 10          # ignore a repeated switch request this soon after a switch (e.g. a double voice command)
+    DetailedLogging    = $false         # extra detail in switcher.log for bug reports (tray > Settings)
     LinkRouter         = $false         # send links from Claude to the current account's browser (turn on from the tray menu)
     EverydayBrowser    = ''             # how other links are opened (filled in when link routing is turned on)
     EverydayProgId     = ''             # Windows' name for that browser, used to send you back to it in Settings
@@ -115,6 +116,7 @@ $DefaultSettings = [ordered]@{
 # Where new versions are published: the Releases page of the GitHub repository. Updates are downloaded
 # over HTTPS and checked against the SHA-256 digest GitHub computes for every release file.
 $GitHubRepo        = 'blackrowan-studio/claude-account-switcher'
+$SupportEmail      = 'blackrowan.studio@gmail.com'   # Report a problem > Email it
 $ReleasesPage      = "https://github.com/$GitHubRepo/releases"
 $IssuesPage        = "https://github.com/$GitHubRepo/issues"
 $SetupAssetPattern = '^ClaudeSwitcher-Setup-[0-9.]+\.exe$'
@@ -127,6 +129,11 @@ function Write-Log([string]$msg) {
     if (-not (Test-Path $InstallDir)) { New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null }
     "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')  $msg" | Add-Content -Path $LogFile
     Write-Verbose $msg
+}
+
+function Write-Detail([string]$msg) {
+    # Extra lines for bug reports, only when tray > Settings > Detailed logging is on.
+    try { if (Get-Setting 'DetailedLogging') { Write-Log "  [detail] $msg" } } catch {}
 }
 
 # ---- Detecting Claude -----------------------------------------------------------------------
@@ -503,6 +510,7 @@ function Switch-ClaudeProfile([string]$target) {
 
         Stop-Claude $inst
         Write-Log "Switching '$current' -> '$target'"
+        Write-Detail "Claude $($inst.Type) $($inst.Version); data folder $($inst.DataDir); items in it: $(@(Get-ChildItem $inst.DataDir -Force -ErrorAction SilentlyContinue).Count); target saved copy exists: $(Test-Path $targetPark)"
 
         # Caches stay behind (1.4): deleted where possible, never moved.
         Remove-CacheFolders $inst.DataDir
@@ -1655,6 +1663,163 @@ function Show-StatusWindow {
     $f.Dispose()
 }
 
+# ---- Bug reports (1.5) ----------------------------------------------------------------------
+function Protect-ReportText([string]$t) {
+    # Blank out what could identify the person before a report leaves the PC.
+    $t = [regex]::Replace($t, '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', '<email>')
+    foreach ($p in @(@($env:USERPROFILE, '%USERPROFILE%'), @($env:USERNAME, '<user>'), @($env:COMPUTERNAME, '<pc>'))) {
+        if ($p[0] -and $p[0].Length -ge 2) { $t = [regex]::Replace($t, [regex]::Escape($p[0]), $p[1], 'IgnoreCase') }
+    }
+    return $t
+}
+
+function Get-LogTail([string]$path, [int]$lines) {
+    if (-not (Test-Path -LiteralPath $path)) { return '(none)' }
+    try { return ((Get-Content -LiteralPath $path -Tail $lines -ErrorAction Stop) -join "`r`n") } catch { return "(couldn't read: $($_.Exception.Message))" }
+}
+
+function New-BugReport {
+    # One text file on the Desktop with the status, settings and recent log, ready to attach to an
+    # email or a GitHub issue. Returns its path.
+    $os = try { (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop | ForEach-Object { "$($_.Caption) $($_.Version) build $($_.BuildNumber)" }) } catch { [Environment]::OSVersion.VersionString }
+    $status = try { (Get-DiagnoseText).Trim() } catch { "Couldn't read the status: $($_.Exception.Message)" }
+    $cfg = if (Test-Path -LiteralPath $ConfigFile) { try { Get-Content -LiteralPath $ConfigFile -Raw } catch { '(unreadable)' } } else { '(none)' }
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine("Claude Account Switcher bug report")
+    [void]$sb.AppendLine("Created:          $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz')")
+    [void]$sb.AppendLine("Switcher version: $AppVersion")
+    [void]$sb.AppendLine("Windows:          $os")
+    [void]$sb.AppendLine("PowerShell:       $($PSVersionTable.PSVersion)")
+    [void]$sb.AppendLine("Detailed logging: $(if (Get-Setting 'DetailedLogging') { 'on' } else { 'off' })")
+    [void]$sb.AppendLine("Your Windows user name, PC name and email addresses have been replaced with <user>, <pc> and <email>.")
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine('==== Status ====')
+    [void]$sb.AppendLine($status)
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine('==== Settings (config.json) ====')
+    [void]$sb.AppendLine($cfg.Trim())
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine('==== Log (last 1500 lines of switcher.log) ====')
+    [void]$sb.AppendLine((Get-LogTail $LogFile 1500))
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine('==== Link router log (last 200 lines) ====')
+    [void]$sb.AppendLine((Get-LogTail (Join-Path $InstallDir 'router.log') 200))
+    $desk = [Environment]::GetFolderPath('Desktop')
+    if (-not $desk -or -not (Test-Path -LiteralPath $desk)) { $desk = $InstallDir }
+    $path = Join-Path $desk ("ClaudeSwitcher-bug-report-{0}.txt" -f (Get-Date -Format 'yyyyMMdd-HHmm'))
+    Set-Content -LiteralPath $path -Value (Protect-ReportText $sb.ToString()) -Encoding UTF8
+    Write-Log "Bug report saved: $path"
+    return $path
+}
+
+function Test-ClassicOutlook {
+    # Only classic Outlook can open an email with a file already attached. It must be installed,
+    # set up (a mail profile exists) and not switched over to the new Outlook.
+    foreach ($v in '16.0', '15.0') {
+        $pref = Get-ItemProperty "HKCU:\Software\Microsoft\Office\$v\Outlook\Preferences" -ErrorAction SilentlyContinue
+        if ($pref -and $pref.PSObject.Properties['UseNewOutlook'] -and $pref.UseNewOutlook -eq 1) { return $false }
+        if (@(Get-ChildItem "HKCU:\Software\Microsoft\Office\$v\Outlook\Profiles" -ErrorAction SilentlyContinue).Count) { return $true }
+    }
+    return $false
+}
+
+function Send-BugReportEmail([string]$path) {
+    # Classic Outlook: a new email with the address, subject, message AND the report attached.
+    # Anything else (new Outlook, Gmail in a browser, ...): a new email with everything filled in,
+    # plus a folder window with the report selected, ready to drag into the email.
+    # Returns $true when the report was attached for them.
+    $subject = "Claude Account Switcher $AppVersion - bug report"
+    $file = Split-Path -Leaf $path
+    $body = "What happened:`r`n`r`n`r`nWhat I expected to happen:`r`n`r`n`r`nAnything else (when it started, what I tried):`r`n`r`n`r`n(The bug report file, $file, is attached.)"
+    if (Test-ClassicOutlook) {
+        try {
+            $ol = New-Object -ComObject Outlook.Application
+            $mail = $ol.CreateItem(0)
+            $mail.To = $SupportEmail
+            $mail.Subject = $subject
+            $mail.Body = $body
+            [void]$mail.Attachments.Add($path)
+            $mail.Display($false)
+            Write-Log 'Bug report email opened in Outlook with the report attached'
+            return $true
+        } catch { Write-Log "Couldn't use Outlook for the bug report email ($($_.Exception.Message)) - using the default email app" }
+    }
+    $body2 = $body.Replace("(The bug report file, $file, is attached.)", "(Please attach the bug report file: $file. It's on your Desktop and selected in the folder window that just opened.)")
+    $uri = "mailto:$($SupportEmail)?subject=$([uri]::EscapeDataString($subject))&body=$([uri]::EscapeDataString($body2))"
+    try { Start-Process $uri } catch { Write-Log "No default email app could be opened: $($_.Exception.Message)" }
+    Start-Process explorer.exe "/select,`"$path`""
+    return $false
+}
+
+function Show-ReportDialog($notify) {
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $detailed = [bool](Get-Setting 'DetailedLogging')
+    $f = New-Object System.Windows.Forms.Form
+    $f.Text = 'Claude Switcher - report a problem'
+    $f.StartPosition = 'CenterScreen'; $f.TopMost = $true; $f.MinimizeBox = $false; $f.MaximizeBox = $false
+    $f.FormBorderStyle = 'FixedDialog'
+    $f.Font = New-Object System.Drawing.Font('Segoe UI', 9.5)
+    $f.ClientSize = New-Object System.Drawing.Size(520, 300)
+    if (Test-Path $IconFile) { try { $f.Icon = New-Object System.Drawing.Icon($IconFile) } catch {} }
+    $lbl = New-Object System.Windows.Forms.Label
+    $lbl.Location = New-Object System.Drawing.Point(16, 14); $lbl.Size = New-Object System.Drawing.Size(490, 190)
+    $tip = if ($detailed) { 'Detailed logging is on, so the report has the most information.' } else {
+        'Tip: for the most useful report, click "Turn on detailed logging", make the problem happen again, then come back here.' }
+    $lbl.Text = "This makes one text file on your Desktop with the switcher's version, status, settings and recent log, so the problem can be found and fixed.`r`n`r`n" +
+        "It never includes passwords or sign-ins. Your Windows user name, PC name and email addresses are blanked out. You can open the file and read it before sending.`r`n`r`n" +
+        "Email it: opens a new email to $SupportEmail with the report ready to attach.`r`nOpen on GitHub: report it publicly so others can see the fix.`r`n`r`n$tip"
+    $f.Controls.Add($lbl)
+    $mk = {
+        param($text, $x, $w)
+        $b = New-Object System.Windows.Forms.Button
+        $b.Text = $text; $b.Location = New-Object System.Drawing.Point($x, 252); $b.Size = New-Object System.Drawing.Size($w, 32)
+        $f.Controls.Add($b); $b
+    }
+    $bEmail = & $mk 'Email it' 16 100
+    $bGit   = & $mk 'Open on GitHub' 122 120
+    $bSave  = & $mk 'Just save the file' 248 130
+    $bClose = & $mk 'Cancel' 404 100
+    $f.AcceptButton = $bEmail; $f.CancelButton = $bClose
+    if (-not $detailed) {
+        $bOn = New-Object System.Windows.Forms.Button
+        $bOn.Text = 'Turn on detailed logging'; $bOn.Location = New-Object System.Drawing.Point(16, 210); $bOn.Size = New-Object System.Drawing.Size(200, 30)
+        $bOn.add_Click({
+            Set-Setting 'DetailedLogging' $true
+            Write-Log 'Detailed logging turned on (from Report a problem)'
+            $f.Close()
+            & $notify 'Detailed logging is on. Make the problem happen again, then choose Report a problem.'
+        })
+        $f.Controls.Add($bOn)
+    }
+    $run = {
+        param($how)
+        try {
+            $path = New-BugReport
+            switch ($how) {
+                'email' {
+                    if (Send-BugReportEmail $path) { & $notify 'Your email is ready with the report attached. Add what happened, then send it.' }
+                    else { & $notify 'Your email is ready. Drag the selected report file into it, add what happened, then send it.' }
+                }
+                'github' {
+                    Start-Process "https://github.com/$GitHubRepo/issues/new/choose"
+                    Start-Process explorer.exe "/select,`"$path`""
+                    & $notify 'Drag the selected report file into the GitHub issue form.'
+                }
+                default {
+                    Start-Process explorer.exe "/select,`"$path`""
+                    & $notify "Saved on your Desktop: $(Split-Path -Leaf $path)"
+                }
+            }
+        } catch { Show-Message -Text "Couldn't create the bug report: $($_.Exception.Message)" -Icon Error | Out-Null }
+        $f.Close()
+    }
+    $bEmail.add_Click({ & $run 'email' })
+    $bGit.add_Click({ & $run 'github' })
+    $bSave.add_Click({ & $run 'save' })
+    $bClose.add_Click({ $f.Close() })
+    [void]$f.ShowDialog()
+}
+
 # ---- Tray icon ------------------------------------------------------------------------------
 $BadgeColors = @('#2563EB', '#16A34A', '#9333EA', '#DC2626', '#0D9488', '#CA8A04')   # by account order
 
@@ -1944,6 +2109,15 @@ function Start-Tray {
         $chk = New-Object System.Windows.Forms.ToolStripMenuItem('Check for updates now')
         $chk.add_Click({ & $checkUpdate $true })
         [void]$set.DropDownItems.Add($chk)
+        $dlog = New-Object System.Windows.Forms.ToolStripMenuItem('Detailed logging (for bug reports)')
+        $dlog.Checked = [bool](Get-Setting 'DetailedLogging')
+        $dlog.ToolTipText = 'Writes extra detail to the log so a problem can be tracked down. Turn it on, make the problem happen again, then use Report a problem. Turn it off afterwards.'
+        $dlog.add_Click({
+            param($s, $e)
+            Set-Setting 'DetailedLogging' (-not $s.Checked)
+            Write-Log "Detailed logging: $(-not $s.Checked)"
+        })
+        [void]$set.DropDownItems.Add($dlog)
         $edit = New-Object System.Windows.Forms.ToolStripMenuItem('Edit settings file (advanced)')
         $edit.add_Click({ Initialize-Settings; Start-Process notepad.exe $ConfigFile })
         [void]$set.DropDownItems.Add($edit)
@@ -2006,6 +2180,9 @@ function Start-Tray {
         $stat = New-Object System.Windows.Forms.ToolStripMenuItem('Show status...')
         $stat.add_Click({ Show-StatusWindow })
         [void]$menu.Items.Add($stat)
+        $rep = New-Object System.Windows.Forms.ToolStripMenuItem('Report a problem...')
+        $rep.add_Click({ Show-ReportDialog $notify })
+        [void]$menu.Items.Add($rep)
         $rn = New-Object System.Windows.Forms.ToolStripMenuItem("What's new (release notes)")
         $rn.add_Click({
             $f = Join-Path $InstallDir 'RELEASE-NOTES.txt'

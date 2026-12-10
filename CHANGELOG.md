@@ -7,6 +7,24 @@ menu > "What's new (release notes)". A release can't be built unless its
 version has a dated entry here.
 
 
+## v1.5  (2026-12-10)
+
+- NEW: Report a problem... in the tray menu. It makes one text file on your
+  Desktop with the switcher's version, status, settings and recent log, and
+  then either opens an email to blackrowan.studio@gmail.com, opens the GitHub
+  issue form, or just saves the file. Your Windows user name, PC name and
+  email addresses are blanked out of the file first.
+  With classic Outlook, the email opens with the report already attached.
+  With anything else (new Outlook, Gmail in a browser), the email opens with
+  the address, subject and message filled in, and a folder window shows the
+  report file to drag in. (Other apps can't attach files in new Outlook.)
+  FIXES: reporting a problem meant finding the log, copying the status and
+  working out where to send them.
+- NEW: Settings > Detailed logging (for bug reports). Adds extra detail to
+  the log while it's on. Turn it on, make the problem happen again, then use
+  Report a problem.
+
+
 ## v1.4.1  (2026-12-10)
 
 - NEW: Its own icon, in the Blackrowan Studio style shared with Claude Wake,
