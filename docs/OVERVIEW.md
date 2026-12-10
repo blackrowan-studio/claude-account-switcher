@@ -43,11 +43,17 @@ Setup takes about two minutes and needs Windows 10 or 11 and the Claude desktop 
 3. Run the setup file. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway** (see below).
 4. Name the account that's signed in now (for example **Work**), then name your other account(s) (for example **Personal**; separate several with commas). Click through to finish.
 
+![Setup's account-names page (illustration)](images/setup-names.png)
+
 Setup installs for your Windows user only, needs no admin rights, and never opens a console window. It gives you:
 
 - The tray icon by the clock (look under the **^** arrow). It starts automatically when you sign in to Windows.
 - **Claude (Work)** and **Claude (Personal)** shortcuts on the desktop and in the Start menu. Each one opens Claude on that account, switching first if needed.
 - The **Ctrl+Alt+F8** shortcut to switch to your next account.
+
+![Edge: "isn't commonly downloaded"](images/edge-download-warning.png)
+
+![Windows protected your PC: More info, then Run anyway (illustration)](images/smartscreen-steps.png)
 
 **Why Windows warns (twice):** Microsoft Defender SmartScreen warns about programs that aren't code-signed and that it hasn't seen downloaded often. Code-signing certificates cost hundreds of dollars a year, and this is a free app, so it isn't signed. The warnings don't mean anything was found wrong with the file. You'll usually see one in Edge while downloading ("isn't commonly downloaded") and one when you run it ("Windows protected your PC"). They fade as more people download each release; each new version is a new file, so they can come back for a while after a release. Updates installed from inside the switcher usually don't show them, because it downloads and checks the file itself. The full source is in the repository; you're welcome to give it to any AI assistant (or a person you trust) and ask what it does. Every installer on the Releases page is built from that source by GitHub's own build machines.
 
@@ -68,6 +74,14 @@ Setup installs for your Windows user only, needs no admin rights, and never open
 **Finding the icon.** Click the **^** arrow by the clock. The Claude app has its own icon there too, without a badge, so you'll usually see two. Drag the switcher's icon onto the taskbar to keep it visible.
 
 ![The switcher's tray menu](images/tray-menu.png)
+
+After a switch to Personal, the header, the tick and the shortcut move to match, and the badge turns green:
+
+![The tray menu after switching to Personal](images/tray-menu-personal.png)
+
+The Settings submenu:
+
+![The Settings submenu](images/settings-menu.png)
 
 **The menu, top to bottom:**
 
@@ -179,6 +193,8 @@ Every saved account is backed up automatically, so a bad Claude update or a fail
 The switcher checks this repository's [Releases page](https://github.com/TheRealBlackrowan/claude-account-switcher/releases) once a day and never installs anything without your click.
 
 **The update window** has three choices:
+
+![The update window: Update now, Postpone for N days, or Ignore (illustration)](images/update-window.png)
 
 | Choice | What happens |
 |---|---|

@@ -20,6 +20,10 @@ The Claude desktop app holds one signed-in account at a time. Moving between a w
 2. Open Claude and make sure it's signed in to one of your accounts.
 3. Run the setup file (Windows will show two safety prompts — [see below](#windows-will-warn-you-twice--thats-normal)). Name the account Claude is signed in to now (e.g. **Work**) and your other account(s) (e.g. **Personal**), then click through.
 
+<img src="docs/images/setup-names.png" alt="Setup asks for a name for the account Claude is signed in to (Work) and your other accounts (Personal)" width="480">
+
+*Setup's account-names page (illustration).*
+
 That's it — no zip files, no scripts to run, no admin rights. You get:
 
 - A Claude icon by the clock (look under the **^** arrow) with a colored letter badge for the open account (**W**, **P**, …). Right-click it to switch.
@@ -45,8 +49,14 @@ Claude Account Switcher is new and free, so it isn't code-signed (signing certif
 **1. While downloading, in Microsoft Edge:** *"`ClaudeSwitcher-Setup-<version>.exe` isn't commonly downloaded. Make sure you trust `ClaudeSwitcher-Setup-<version>.exe` before you open it."*
 In Edge's Downloads panel, point at the file, click **…** (More actions) → **Keep** → **Show more** → **Keep anyway**. Other browsers often download it without asking.
 
+<img src="docs/images/edge-download-warning.png" alt="Edge: ClaudeSwitcher-Setup-1.4.exe isn't commonly downloaded" width="328">
+
 **2. When you run it:** *"Windows protected your PC."*
 Click **More info** → **Run anyway**.
+
+<img src="docs/images/smartscreen-steps.png" alt="Windows protected your PC: click More info, then Run anyway" width="720">
+
+*What it looks like (illustration).*
 
 These warnings fade as more people download each release. Each new version is a new file, so they can come back for a while after a release. Updates installed from inside the app usually don't show them, because the app downloads and checks the file itself.
 
