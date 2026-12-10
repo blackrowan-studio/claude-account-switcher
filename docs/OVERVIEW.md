@@ -63,7 +63,11 @@ Setup installs for your Windows user only, needs no admin rights, and never open
 
 **The icon.** It's the Claude app's own icon with a colored letter badge for the account that's open: blue **W** for the first account (Work), green **P** for the second (Personal); more accounts get purple, red, teal and gold. Hover over it to see the account name and the shortcut, for example *Claude: Work (Ctrl+Alt+F8 to switch)*. After every switch a pop-up says **Now on Personal** (or whichever account).
 
+![The switcher's icon in the Windows tray, with a colored letter badge](images/tray-icon.png)
+
 **Finding the icon.** Click the **^** arrow by the clock. The Claude app has its own icon there too, without a badge, so you'll usually see two. Drag the switcher's icon onto the taskbar to keep it visible.
+
+![The switcher's tray menu](images/tray-menu.png)
 
 **The menu, top to bottom:**
 

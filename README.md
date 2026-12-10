@@ -28,6 +28,14 @@ That's it — no zip files, no scripts to run, no admin rights. You get:
 - **Claude (Work)** and **Claude (Personal)** shortcuts on your desktop and in the Start menu.
 - The tray icon starts by itself when you sign in to Windows.
 
+<p>
+  <img src="docs/images/tray-icon.png" alt="The switcher's icon in the Windows tray: the Claude icon with a colored letter badge" height="120">
+  &nbsp;&nbsp;
+  <img src="docs/images/tray-menu.png" alt="Right-click menu of the switcher's tray icon: switch accounts, web, settings, backups and more" height="300">
+</p>
+
+*Left: the switcher's icon in the tray, with the badge for the open account. Right: its right-click menu.*
+
 **First switch to a new account:** Claude closes and reopens signed out. Sign in once — from then on it's saved.
 
 ### Windows will warn you twice — that's normal
