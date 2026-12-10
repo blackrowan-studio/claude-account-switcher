@@ -13,7 +13,8 @@ version has a dated entry here.
   Desktop with the switcher's version, status, settings and recent log, and
   then either opens an email to blackrowan.studio@gmail.com, opens the GitHub
   issue form, or just saves the file. Your Windows user name, PC name and
-  email addresses are blanked out of the file first.
+  email addresses are blanked out of the file first, and web addresses
+  are cut to the site name (a full link can hold sign-in codes).
   With classic Outlook, the email opens with the report already attached.
   With anything else (new Outlook, Gmail in a browser), the email opens with
   the address, subject and message filled in, and a folder window shows the

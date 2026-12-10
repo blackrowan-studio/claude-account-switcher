@@ -148,7 +148,7 @@ If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
    - **Open on GitHub**: opens the issue form, with the report ready to drag in.
    - **Just save the file**: puts it on your Desktop.
 
-**What's in the report:** one text file with the switcher's version, your Windows version, its status and settings, and its recent log. It never includes passwords or sign-ins, and your Windows user name, PC name and email addresses are blanked out. Open it and read it before you send it if you like.
+**What's in the report:** one text file with the switcher's version, your Windows version, its status and settings, and its recent log. It never includes passwords or sign-ins, and your Windows user name, PC name and email addresses are blanked out. Web addresses are cut to just the site name, since a full link can hold private pages or sign-in codes. Open it and read it before you send it if you like.
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Works well with
 

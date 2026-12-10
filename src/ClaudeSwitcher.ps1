@@ -1666,6 +1666,8 @@ function Show-StatusWindow {
 # ---- Bug reports (1.5) ----------------------------------------------------------------------
 function Protect-ReportText([string]$t) {
     # Blank out what could identify the person before a report leaves the PC.
+    # Web addresses keep only the site: a link's path or query can hold sign-in codes or private pages.
+    $t = [regex]::Replace($t, '(?i)\b((?:https?|ftp)://[^/\s?#<>"'']+)[^\s"'']*', '$1/...')
     $t = [regex]::Replace($t, '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', '<email>')
     foreach ($p in @(@($env:USERPROFILE, '%USERPROFILE%'), @($env:USERNAME, '<user>'), @($env:COMPUTERNAME, '<pc>'))) {
         if ($p[0] -and $p[0].Length -ge 2) { $t = [regex]::Replace($t, [regex]::Escape($p[0]), $p[1], 'IgnoreCase') }
@@ -1691,7 +1693,7 @@ function New-BugReport {
     [void]$sb.AppendLine("Windows:          $os")
     [void]$sb.AppendLine("PowerShell:       $($PSVersionTable.PSVersion)")
     [void]$sb.AppendLine("Detailed logging: $(if (Get-Setting 'DetailedLogging') { 'on' } else { 'off' })")
-    [void]$sb.AppendLine("Your Windows user name, PC name and email addresses have been replaced with <user>, <pc> and <email>.")
+    [void]$sb.AppendLine("Your Windows user name, PC name and email addresses have been replaced with <user>, <pc> and <email>, and web addresses cut to the site name.")
     [void]$sb.AppendLine('')
     [void]$sb.AppendLine('==== Status ====')
     [void]$sb.AppendLine($status)
@@ -1759,30 +1761,30 @@ function Show-ReportDialog($notify) {
     $f.StartPosition = 'CenterScreen'; $f.TopMost = $true; $f.MinimizeBox = $false; $f.MaximizeBox = $false
     $f.FormBorderStyle = 'FixedDialog'
     $f.Font = New-Object System.Drawing.Font('Segoe UI', 9.5)
-    $f.ClientSize = New-Object System.Drawing.Size(520, 300)
+    $f.ClientSize = New-Object System.Drawing.Size(540, 380)
     if (Test-Path $IconFile) { try { $f.Icon = New-Object System.Drawing.Icon($IconFile) } catch {} }
     $lbl = New-Object System.Windows.Forms.Label
-    $lbl.Location = New-Object System.Drawing.Point(16, 14); $lbl.Size = New-Object System.Drawing.Size(490, 190)
+    $lbl.Location = New-Object System.Drawing.Point(16, 14); $lbl.Size = New-Object System.Drawing.Size(508, 250)
     $tip = if ($detailed) { 'Detailed logging is on, so the report has the most information.' } else {
         'Tip: for the most useful report, click "Turn on detailed logging", make the problem happen again, then come back here.' }
     $lbl.Text = "This makes one text file on your Desktop with the switcher's version, status, settings and recent log, so the problem can be found and fixed.`r`n`r`n" +
-        "It never includes passwords or sign-ins. Your Windows user name, PC name and email addresses are blanked out. You can open the file and read it before sending.`r`n`r`n" +
+        "It never includes passwords or sign-ins. Your Windows user name, PC name and email addresses are blanked out, and web addresses are cut to the site name. You can open the file and read it before sending.`r`n`r`n" +
         "Email it: opens a new email to $SupportEmail with the report ready to attach.`r`nOpen on GitHub: report it publicly so others can see the fix.`r`n`r`n$tip"
     $f.Controls.Add($lbl)
     $mk = {
         param($text, $x, $w)
         $b = New-Object System.Windows.Forms.Button
-        $b.Text = $text; $b.Location = New-Object System.Drawing.Point($x, 252); $b.Size = New-Object System.Drawing.Size($w, 32)
+        $b.Text = $text; $b.Location = New-Object System.Drawing.Point($x, 330); $b.Size = New-Object System.Drawing.Size($w, 32)
         $f.Controls.Add($b); $b
     }
     $bEmail = & $mk 'Email it' 16 100
     $bGit   = & $mk 'Open on GitHub' 122 120
     $bSave  = & $mk 'Just save the file' 248 130
-    $bClose = & $mk 'Cancel' 404 100
+    $bClose = & $mk 'Cancel' 424 100
     $f.AcceptButton = $bEmail; $f.CancelButton = $bClose
     if (-not $detailed) {
         $bOn = New-Object System.Windows.Forms.Button
-        $bOn.Text = 'Turn on detailed logging'; $bOn.Location = New-Object System.Drawing.Point(16, 210); $bOn.Size = New-Object System.Drawing.Size(200, 30)
+        $bOn.Text = 'Turn on detailed logging'; $bOn.Location = New-Object System.Drawing.Point(16, 280); $bOn.Size = New-Object System.Drawing.Size(200, 30)
         $bOn.add_Click({
             Set-Setting 'DetailedLogging' $true
             Write-Log 'Detailed logging turned on (from Report a problem)'
