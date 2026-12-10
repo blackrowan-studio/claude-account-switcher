@@ -132,7 +132,7 @@ Start menu → **Claude Switcher** → **Uninstall Claude Switcher** (or Windows
 |---|---|
 | Windows 11 | Tested, December 2026 |
 | Windows 10 | Should work; not tested yet |
-| Claude desktop app | The current Windows version as of December 2026 |
+| Claude desktop app | Claude for Windows 18.57950.2, December 2026 |
 
 If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
 
