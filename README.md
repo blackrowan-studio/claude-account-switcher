@@ -52,6 +52,10 @@ That's it — no zip files, no scripts to run, no admin rights. You get:
 
 *Left: the switcher's icon in the tray, with the badge for the open account. Right: its right-click menu.*
 
+<img src="docs/images/switching-popup.png" alt="Windows pop-up from Claude Switcher: Switching to Work..." width="370">
+
+*Press Ctrl+Alt+F8 and a pop-up tells you which account it's switching to.*
+
 **First switch to a new account:** Claude closes and reopens signed out. Sign in once — from then on it's saved.
 
 ### Windows will warn you twice — that's normal
