@@ -83,11 +83,15 @@ The Settings submenu:
 
 ![The Settings submenu](images/settings-menu.png)
 
+The Backups and space submenu (the green **P** badge by the clock shows Personal is open):
+
+![The Backups and space submenu](images/backups-menu.png)
+
 **The menu, top to bottom:**
 
 | Menu item | What it does |
 |---|---|
-| Claude Switcher 1.4 - on Work | Header: the switcher version and the account Claude is on now |
+| Claude Switcher 1.5 - on Work | Header: the switcher version and the account Claude is on now |
 | Version x.y available - update... | Only shown when a newer release is on GitHub. Opens the update window (see [Updates](#updates-and-rolling-back)) |
 | Switch to Work / Switch to Personal | Closes Claude, swaps accounts and reopens it. The tick marks the current account; the shortcut is shown next to the account it would switch to |
 | Open Claude on the web | Opens claude.ai in the browser and browser profile you picked for the current account |
@@ -101,6 +105,7 @@ The Settings submenu:
 | Settings > Warn before closing a running Claude Code session | When ticked (default), switching asks first if a Claude Code session is running in the app |
 | Settings > Check for updates automatically | When ticked (default), the switcher looks for a newer release on GitHub once a day |
 | Settings > Check for updates now | Checks immediately and shows the update window even for a version you ignored or postponed |
+| Settings > Detailed logging (for bug reports) | Adds extra detail to the log while it's on. Turn it on, make the problem happen again, then use Report a problem |
 | Settings > Edit settings file (advanced) | Opens `config.json` in Notepad (see [Settings reference](#settings-reference)) |
 | Backups and space > Back up saved accounts now | Backs up every account that isn't open right now |
 | Backups and space > Restore a saved account | Lists each account's backups by date; pick one to restore it |
@@ -109,6 +114,7 @@ The Settings submenu:
 | Add an account... | Adds another account name (for example a client account). Switch to it and sign in once |
 | View log | Opens `switcher.log` in Notepad |
 | Show status... | Opens a window with what the switcher detects (version, accounts, link routing, updates) and a Copy to clipboard button for reporting problems |
+| Report a problem... | Makes one text file on your Desktop, then emails it, opens the GitHub issue form, or just saves it. Names and email addresses are blanked out first |
 | What's new (release notes) | Opens the release notes: every version, the date it was released and what it changed |
 | Exit switcher | Closes the tray icon. Claude keeps running; Start menu > Claude Switcher (tray) brings it back |
 
